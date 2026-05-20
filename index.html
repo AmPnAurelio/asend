@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ASCEND | Alta Performance Fitness</title>
+    <!-- Google Fonts + Tailwind CSS + Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- GSAP para animações cinematográficas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #030303;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Tipografia forte e moderna */
+        .font-oswald {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Efeitos de contraste e elegância */
+        .hero-headline {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .gold-accent {
+            background: linear-gradient(135deg, #FFFFFF 0%, #CCCCCC 50%, #999999 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Cards premium */
+        .card-premium {
+            background: rgba(10, 10, 12, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-radius: 24px;
+        }
+
+        .card-premium:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Botão agressivo e elegante */
+        .btn-ascend {
+            background: linear-gradient(95deg, #FFFFFF 0%, #A0A0A0 100%);
+            color: #000000;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            border: none;
+        }
+
+        .btn-ascend:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(255, 255, 255, 0.2);
+            background: linear-gradient(95deg, #FFFFFF 0%, #C0C0C0 100%);
+        }
+
+        .btn-outline-ascend {
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: transparent;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-outline-ascend:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: scale(1.02);
+        }
+
+        /* Parallax e zoom lento em imagens */
+        .zoom-image {
+            transition: transform 1.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+        .zoom-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffffff;
+            border-radius: 10px;
+        }
+
+        /* Animações de texto cinematico */
+        .cinematic-text {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'Oswald', sans-serif;
+            background: linear-gradient(135deg, #FFFFFF, #888888);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar escura minimalista -->
+    <nav class="fixed top-0 left-0 w-full z-50 py-5 px-6 md:px-12 transition-all duration-500" style="background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-black tracking-wider font-oswald">
+                <span class="text-white">ASCEND</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide">
+                <a href="#programas" class="hover:text-gray-300 transition">PROGRAMAS</a>
+                <a href="#transformacao" class="hover:text-gray-300 transition">TRANSFORMAÇÃO</a>
+                <a href="#lifestyle" class="hover:text-gray-300 transition">LIFESTYLE</a>
+            </div>
+            <a href="#cta" class="btn-outline-ascend text-xs md:text-sm px-5 py-2 rounded-full hidden sm:block">ACESSAR ASCEND →</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section com vídeo fullscreen cinematográfico -->
+        <section class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
+            <!-- Vídeo hero fullscreen -->
+            <div class="absolute inset-0 z-0">
+                <video class="w-full h-full object-cover" autoplay loop muted playsinline>
+                    <source src="https://videos.pexels.com/video-files/5678006/5678006-uhd_2560_1440_30fps.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/85"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_black_80%)]"></div>
+            </div>
+            
+            <div class="relative z-10 max-w-6xl mx-auto text-center">
+                <div class="inline-block mb-6 px-6 py-2 border-l-4 border-r-4 border-white text-xs tracking-[0.3em] font-semibold uppercase">DISCIPLINA É IDENTIDADE</div>
+                <h1 class="hero-headline text-6xl md:text-8xl lg:text-9xl font-black leading-[1.05] tracking-tighter">
+                    Seu corpo<br>
+                    <span class="gold-accent">revela seus hábitos.</span>
+                </h1>
+                <p class="text-lg md:text-2xl text-gray-300 max-w-2xl mx-auto mt-6 font-light tracking-wide">Entre para a fraternidade que redefine força, resiliência e performance. O lifestyle ASCEND começa agora.</p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center mt-12">
+                    <a href="#cta" class="btn-ascend px-10 py-4 rounded-full text-base font-bold tracking-wider inline-flex items-center gap-2 justify-center">ENTRAR PARA ASCEND →</a>
+                    <a href="#programas" class="btn-outline-ascend px-10 py-4 rounded-full text-base font-semibold">VER PROGRAMA</a>
+                </div>
+                <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                    <div class="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center"><div class="w-1 h-2 bg-white rounded-full mt-2 animate-ping"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sessão motivacional - frases fortes e visual impactante -->
+        <section class="py-28 px-6 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=1600')] bg-cover bg-fixed opacity-20 blur-sm"></div>
+            <div class="relative z-10 max-w-5xl mx-auto text-center">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-left space-y-6">
+                        <span class="text-xs tracking-[0.2em] text-gray-400 border-l-2 border-white pl-3">CÓDIGO ASCEND</span>
+                        <h2 class="text-4xl md:text-5xl font-oswald font-bold leading-tight">A fraqueza é uma <span class="gold-accent">escolha</span></h2>
+                        <p class="text-gray-300 text-lg leading-relaxed">"O desconforto que você evita hoje será o arrependimento que carregará amanhã. ASCEND não é um programa, é um pacto com sua melhor versão."</p>
+                        <div class="w-16 h-[2px] bg-white"></div>
+                        <p class="text-sm uppercase tracking-wider text-gray-400">— Marcus V. fundador</p>
+                    </div>
+                    <div class="relative overflow-hidden rounded-2xl shadow-2xl zoom-image">
+                        <img src="https://images.pexels.com/photos/4164760/pexels-photo-4164760.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Atleta disciplina" class="w-full h-auto object-cover rounded-2xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos / Programas premium -->
+        <section id="programas" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-gray-400 text-sm uppercase tracking-[0.2em] font-semibold">metodologia exclusiva</span>
+                <h2 class="text-4xl md:text-5xl font-oswald font-bold text-white mt-3">PROGRAMAS DE <span class="gold-accent">ALTA PERFORMANCE</span></h2>
+                <div class="w-20 h-[1px] bg-white mx-auto mt-4"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-premium p-8 text-center transition-all duration-500">
+                    <i class="fa-solid fa-dumbbell text-4xl text-white mb-5"></i>
+                    <h3 class="text-2xl font-oswald font-bold">ASCEND IRON</h3>
+                    <p class="text-gray-400 text-sm mt-3 leading-relaxed">Força bruta e hipertrofia funcional. Periodização avançada para ganhos reais em 12 semanas.</p>
+                    <div class="mt-6 text-white text-sm font-semibold border-t border-white/10 pt-4">Comece sua jornada</div>
+                </div>
+                <div class="card-premium p-8 text-center transition-all duration-500">
+                    <i class="fa-solid fa-person-running text-4xl text-white mb-5"></i>
+                    <h3 class="text-2xl font-oswald font-bold">BORN TO MOVE</h3>
+                    <p class="text-gray-400 text-sm mt-3 leading-relaxed">Condicionamento metabólico e resistência. Treinos híbridos para atletas e executivos.</p>
+                    <div class="mt-6 text-white text-sm font-semibold border-t border-white/10 pt-4">Inscreva-se</div>
+                </div>
+                <div class="card-premium p-8 text-center transition-all duration-500">
+                    <i class="fa-solid fa-brain text-4xl text-white mb-5"></i>
+                    <h3 class="text-2xl font-oswald font-bold">MENTAL EDGE</h3>
+                    <p class="text-gray-400 text-sm mt-3 leading-relaxed">Resiliência, foco e disciplina mental. O complemento invisível do campeão.</p>
+                    <div class="mt-6 text-white text-sm font-semibold border-t border-white/10 pt-4">Desenvolva a mente</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transformações antes/depois + métricas animadas -->
+        <section id="transformacao" class="py-24 px-6 bg-gradient-to-b from-black to-zinc-950">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="text-gray-400 text-sm uppercase tracking-widest">Resultados reais</span>
+                    <h2 class="text-4xl font-oswald font-bold">EVOLUÇÃO <span class="gold-accent">COMPROVADA</span></h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="relative group rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Antes" class="w-full h-auto transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute bottom-0 left-0 bg-black/80 px-5 py-2 text-white font-bold">ANTES</div>
+                        </div>
+                    </div>
+                    <div class="relative group rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.pexels.com/photos/3834415/pexels-photo-3834415.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Depois" class="w-full h-auto transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute bottom-0 left-0 bg-white/90 px-5 py-2 text-black font-bold">DEPOIS • 16 SEMANAS</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-center">
+                    <div class="border-r border-white/10"><div class="stat-number counter-stats" data-target="87">0</div><p class="text-sm text-gray-400">% de retenção muscular</p></div>
+                    <div class="border-r border-white/10"><div class="stat-number counter-stats" data-target="42">0</div><p class="text-sm text-gray-400">kg de força média ganha</p></div>
+                    <div><div class="stat-number counter-stats" data-target="94">0</div><p class="text-sm text-gray-400">% recomendam ASCEND</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lifestyle: disciplina, banho gelado, treino, foco mental -->
+        <section id="lifestyle" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-gray-400 text-sm tracking-[0.2em]">O ESTILO ASCEND</span>
+                <h2 class="text-4xl md:text-5xl font-oswald font-bold mt-2">DISCIPLINA <span class="gold-accent">EM CAMADAS</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-premium p-6 text-center"><i class="fa-solid fa-droplet text-3xl text-white mb-3"></i><h3 class="font-bold">Banho Gelado</h3><p class="text-xs text-gray-400 mt-2">Resiliência e foco extremo</p></div>
+                <div class="card-premium p-6 text-center"><i class="fa-solid fa-heart-pulse text-3xl text-white mb-3"></i><h3 class="font-bold">Treino Funcional</h3><p class="text-xs text-gray-400">Performance diária</p></div>
+                <div class="card-premium p-6 text-center"><i class="fa-solid fa-brain text-3xl text-white mb-3"></i><h3 class="font-bold">Mindset Blindado</h3><p class="text-xs text-gray-400">Superação constante</p></div>
+                <div class="card-premium p-6 text-center"><i class="fa-solid fa-moon text-3xl text-white mb-3"></i><h3 class="font-bold">Recuperação</h3><p class="text-xs text-gray-400">Sono e evolução máxima</p></div>
+            </div>
+            <div class="mt-16 relative h-[400px] rounded-2xl overflow-hidden">
+                <img src="https://images.pexels.com/photos/4761579/pexels-photo-4761579.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="disciplina coragem" class="w-full h-full object-cover zoom-image">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-8 left-8 text-left"><p class="text-2xl font-oswald font-bold">"A consistência vence o talento quando o talento não trabalha."</p></div>
+            </div>
+        </section>
+
+        <!-- CTA final impactante -->
+        <section id="cta" class="py-32 px-6 relative overflow-hidden bg-black">
+            <div class="absolute inset-0 bg-[url('https://images.pexels.com/photos/2110506/pexels-photo-2110506.jpeg?auto=compress&cs=tinysrgb&w=1600')] bg-cover bg-center opacity-10"></div>
+            <div class="relative z-10 max-w-5xl mx-auto text-center">
+                <i class="fa-regular fa-compass text-5xl text-white mb-6"></i>
+                <h2 class="text-5xl md:text-7xl font-oswald font-bold leading-tight">Disciplina não é motivação.<br><span class="gold-accent">É identidade.</span></h2>
+                <p class="text-gray-300 text-xl max-w-2xl mx-auto mt-6">Milhares de homens já ascenderam. Sua jornada começa com uma decisão.</p>
+                <div class="mt-12 flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="#" class="btn-ascend px-12 py-5 rounded-full text-lg font-bold uppercase tracking-wider">Começar agora →</a>
+                    <a href="#" class="btn-outline-ascend px-12 py-5 rounded-full text-lg">Fale com um mentor</a>
+                </div>
+                <p class="text-xs text-gray-600 mt-8">* Acesso vitalício + comunidade exclusiva</p>
+            </div>
+        </section>
+
+        <footer class="py-10 border-t border-white/5 text-center text-gray-500 text-sm">
+            <div class="max-w-7xl mx-auto px-6">© 2025 ASCEND — ALTA PERFORMANCE LIFESTYLE. FORJADO EM AÇO E DISCIPLINA.</div>
+        </footer>
+    </main>
+
+    <script>
+        // GSAP + ScrollTrigger para animações cinematográficas e parallax
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animação hero - texto cinematico
+        gsap.fromTo(".hero-headline", 
+            { opacity: 0, y: 80, scale: 0.95 },
+            { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power3.out", delay: 0.3 }
+        );
+        gsap.fromTo("h1 + p", 
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, duration: 1, delay: 0.7, ease: "power2.out" }
+        );
+        gsap.fromTo(".flex.flex-col.sm\\:flex-row", 
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.9, delay: 1 }
+        );
+        
+        // Parallax suave nas imagens e cards ao scroll
+        gsap.utils.toArray(".card-premium").forEach((card, i) => {
+            gsap.fromTo(card, 
+                { opacity: 0, y: 60 },
+                { 
+                    opacity: 1, y: 0, duration: 0.8, ease: "back.out(0.4)",
+                    scrollTrigger: { trigger: card, start: "top bottom-=80", toggleActions: "play none none reverse" }
+                }
+            );
+        });
+        
+        // Animação para textos da seção motivacional
+        gsap.fromTo(".text-left", 
+            { x: -50, opacity: 0 },
+            { x: 0, opacity: 1, duration: 1, scrollTrigger: { trigger: ".text-left", start: "top 80%" } }
+        );
+        gsap.fromTo(".zoom-image", 
+            { scale: 1.1, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 1.2, scrollTrigger: { trigger: ".zoom-image", start: "top 80%" } }
+        );
+        
+        // Contadores animados
+        const counters = document.querySelectorAll('.counter-stats');
+        let countStarted = false;
+        function animateCounters() {
+            if(countStarted) return;
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 70;
+                const update = () => {
+                    if(current < target) {
+                        current += increment;
+                        counter.innerText = Math.floor(current) + (counter.innerText.includes('%') ? '%' : '');
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target + (counter.innerText.includes('%') ? '%' : '');
+                    }
+                };
+                update();
+            });
+            countStarted = true;
+        }
+        
+        // Trigger para contadores quando a seção de transformação entrar
+        const transformSection = document.querySelector('#transformacao');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.4 });
+        if(transformSection) observer.observe(transformSection);
+        
+        // Scroll suave nos links do menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === "#") return;
+                const targetEl = document.querySelector(targetId);
+                if(targetEl) {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // efeito de parallax sutil no vídeo
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const video = document.querySelector('video');
+            if(video && window.innerWidth > 768) {
+                video.style.transform = `translateY(${scrollY * 0.2}px)`;
+            }
+        });
+        
+        // animação hover adicional nos botões CTA
+        const btns = document.querySelectorAll('.btn-ascend, .btn-outline-ascend');
+        btns.forEach(btn => {
+            btn.addEventListener('mouseenter', () => gsap.to(btn, { scale: 1.03, duration: 0.2 }));
+            btn.addEventListener('mouseleave', () => gsap.to(btn, { scale: 1, duration: 0.2 }));
+        });
+    </script>
+</body>
+</html>
